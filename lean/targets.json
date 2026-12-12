@@ -24,6 +24,30 @@
           "value": "精确的取等判据可依据给定的框架与纯度判断熵下界何时达到，并确定该框架全部可取等的支持大小。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and both purity endpoints are included. The support is nonempty, the entropy at a zero coordinate is zero, and the empty principal minor has determinant one.",
+        "correspondence": {
+          "conclusion": "A positive-quasiprobability density matrix at the fixed purity attains the entropy bound exactly when some eligible subset reconstructs a Hermitian matrix whose every principal minor is nonnegative.",
+          "correspondence": "Lemma One yields uniformity and the support size relation. The dual pairing recovers the attaining matrix from its support and gives the intended coordinates upon reconstruction. Hermitian principal minors test positive semidefiniteness in both directions.",
+          "definitions": "The two finite index types are choices of matrix basis and coordinate labels. The dual is the dimension times the given frame. Coordinates are complex trace pairings, and positive states have real nonnegative coordinates.",
+          "hypotheses": "The dimension is positive, the finite frame sums to the identity, the dual trace pairing is biorthogonal, the identity has constant dual symbol one, and the real purity lies in the closed range from inverse dimension to one.",
+          "reviewer": "site-review-lUNUN-NudYB4umIvSrQUJggGKeqqz0-3ek4ztSA1jw4",
+          "scope": "The opening of Appendix A explicitly considers normalized strongly self-dual representations and names two families that fit. The separate necessity of divisibility question and the extra premise used in Lemma Two have their own source scope.",
+          "source_statement": "The four preprint authors ask after Equation A Two on printed page five whether the minimum over positive quasiprobabilities at a specified purity attains the bound. On page six they ask which support sizes actually attain it."
+        },
+        "dependencies": "The source premises are the setup, Definition One and the Appendix A normalization. The criterion uses the equality case of the entropy bound, dual-frame reconstruction, the purity identity and the Hermitian principal-minor characterization.",
+        "domains": "Positive natural dimensions, finite label subsets, complex square matrices, and a real purity parameter implement the finite-dimensional question. Both the complex trace-one equation and the reality of every coordinate are explicit.",
+        "evidence": {
+          "audit_sha256": "0623ff4744d7951d80bf72dff353ee576d069814b044d05f337f79868c2e4d7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd7c0edee23b3753277881f22ca2992e8f6cf6136ed07ffe0404954cb6d76fa8"
+        },
+        "nonvacuity": "Every admissible frame attains the lower purity endpoint via the normalized identity and the full label set. The two named families supply admissible frames beyond dimension one.",
+        "preparer": "site-publication-09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
+        "reviewer": "site-review-lUNUN-NudYB4umIvSrQUJggGKeqqz0-3ek4ztSA1jw4",
+        "source_sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628",
+        "target_digest": "4af3874d4ab386a294ae6e43d5096c84ed46580908f07fb2a1e124a5c506a274"
+      },
       "source": {
         "authors": [
           "Jonathan J. Thio",
@@ -37,7 +61,7 @@
         "revision": "09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
         "sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4af3874d4ab386a294ae6e43d5096c84ed46580908f07fb2a1e124a5c506a274"
     }
   }
