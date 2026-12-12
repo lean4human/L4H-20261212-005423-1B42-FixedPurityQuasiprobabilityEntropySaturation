@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005423-1B42-FixedPurityQuasiprobabilityEntropySaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each representation specified below and each purity $\\tau\\in[1/d,1]$, determine whether a $Q$-positive density matrix $\\rho$ of purity $\\operatorname{Tr}(\\rho^2)=\\tau$ attains the bound\n$$\nH_1^Q(\\rho)=-\\ln\\tau+\\ln d.\n$$\nEquivalently, determine exactly which integers $D$ between $d$ and $d^2$ occur as the number of nonzero coordinates of an attaining state in the given representation. Such a support size corresponds to purity $\\tau=d/D$.\n\nThe Lean target asks for a proof of the following finite criterion. Attainment at $\\tau$ is equivalent to the existence of a subset $E\\subseteq\\Lambda$ of size $D$ with $d\\le D\\le d^2$ and $\\tau=d/D$ such that\n$$\nR_E=\\frac{d}{D}\\sum_{\\lambda\\in E}S_\\lambda\n$$\nis Hermitian and every principal minor of $R_E$ is nonnegative. Prove both directions. The criterion determines the spectrum by testing these explicit matrices for the given frame.",
+          "title": "Which purities attain the quasiprobability entropy bound?",
+          "value": "An exact attainment criterion determines, from a specified frame and purity, when the entropy bound is sharp. It identifies the full set of attainable support sizes in that frame."
+        },
+        "zh": {
+          "statement": "对下述每一种表示和每个纯度 $\\tau\\in[1/d,1]$，确定是否存在纯度为 $\\operatorname{Tr}(\\rho^2)=\\tau$ 的 $Q$ 非负密度矩阵 $\\rho$，使下界取等\n$$\nH_1^Q(\\rho)=-\\ln\\tau+\\ln d.\n$$\n等价地，确定从 $d$ 到 $d^2$ 的整数中，哪些能作为给定表示中取等态的非零坐标数 $D$。这样的支持大小对应纯度 $\\tau=d/D$。\n\nLean 目标要求证明以下有限判据。纯度 $\\tau$ 可取等，当且仅当存在大小为 $D$ 的子集 $E\\subseteq\\Lambda$，满足 $d\\le D\\le d^2$、$\\tau=d/D$，并且\n$$\nR_E=\\frac{d}{D}\\sum_{\\lambda\\in E}S_\\lambda\n$$\n是厄米矩阵，且其每个主子式均非负。请证明两个方向。对给定框架逐个检验这些显式矩阵，即可确定取等谱。",
+          "title": "哪些纯度能达到准概率熵下界？",
+          "value": "精确的取等判据可依据给定的框架与纯度判断熵下界何时达到，并确定该框架全部可取等的支持大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan J. Thio",
+          "Stephan De Bièvre",
+          "Crispin H. W. Barnes",
+          "David R. M. Arvidsson-Shukur"
+        ],
+        "locator": "Appendix A, printed page five, right column, the question immediately after Equation A Two, and printed page six, left column, the paragraph after the proof of Lemma One.",
+        "path": "README.md",
+        "prior_credit": "Thio, De Bièvre, Barnes, and Arvidsson-Shukur posed the fixed-purity question, proved uniformity on the support of attaining states, constructed attaining states with support sizes divisible by the dimension for the two featured families, and characterized attainment under their Kirkwood–Dirac convex-hull hypothesis. Trureturing certified an additional support size in the Gross–Wigner representation of a three-level system.",
+        "revision": "09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
+        "sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628"
+      },
+      "state": "preparing",
+      "target_digest": "4af3874d4ab386a294ae6e43d5096c84ed46580908f07fb2a1e124a5c506a274"
+    }
+  }
 }
