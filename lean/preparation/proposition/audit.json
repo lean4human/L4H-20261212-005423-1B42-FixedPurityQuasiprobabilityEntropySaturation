@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and has exactly one label. The definition explicitly requires positive dimension.",
+      "clause": "finite-frame-domain",
+      "conclusion": "Each frame satisfying the following equations receives its own fixed-purity attainment criterion.",
+      "definitions": "An orthonormal basis identifies the complex Hilbert space with complex column vectors and the operators with square matrices.",
+      "dependencies": "Relabeling preserves finite sums, traces, coordinate support size and cardinalities of subsets.",
+      "hypotheses": "The label set has dimension squared elements, so any such label set admits a relabeling by the finite index type used in Lean.",
+      "nonvacuity": "The frames in the paper supply instances, including the singleton frame with sole entry one at dimension one.",
+      "quantifiers": "The dimension is universally quantified over positive naturals, and the frame is universally quantified at each dimension.",
+      "scope_and_credit": "The domain is the setup in Equations Eight and Nine and the opening of Appendix A. The authors feature two families in this class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal labels give pairing one and distinct labels give zero. When the dimension is one the equal-label condition still applies.",
+      "clause": "frame-pairing-and-normalization",
+      "conclusion": "Orthogonality and the full label cardinality give a matrix basis, with the stated scaled family as its dual.",
+      "definitions": "The dual matrix is the dimension times the frame matrix. The Lean conjugate transpose and conditional encode the dagger and Kronecker delta.",
+      "dependencies": "Equation Eight gives the sum and dual trace pairing. Definition One and Equation A One fix the strong self-duality scale.",
+      "hypotheses": "The Lean matrix one is the identity. The two trace equations encode duality and the identity observable having constant symbol one.",
+      "nonvacuity": "The mutually unbiased Kirkwood–Dirac and odd-dimensional Gross–Wigner examples satisfy the normalization in Appendix A.",
+      "quantifiers": "The frame sum is taken over every label. The pairing is required for every ordered pair and the normalization for each label.",
+      "scope_and_credit": "Neither a tensor-product form nor the extra Kirkwood–Dirac convex-hull condition of Lemma Two is a premise of the general proposal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates are allowed. For a Hermitian state the trace of the state squared is real, so its real part records the exact purity.",
+      "clause": "positive-density-and-coordinate",
+      "conclusion": "The existential witness is a physical density matrix whose entire coordinate vector is a probability distribution.",
+      "definitions": "The coordinate is the trace of the state times the conjugate transpose of the frame matrix. Lean states nonnegative real part and zero imaginary part.",
+      "dependencies": "The trace pairing defining coordinates is Equation Nine. The frame sum gives the coordinate sum of Equation Ten, and Equation Twelve characterizes positivity.",
+      "hypotheses": "Positive semidefiniteness gives Hermitian symmetry, and the separate complex trace equality gives trace exactly one.",
+      "nonvacuity": "The normalized identity is a density matrix with all coordinates equal to the inverse of dimension squared under the frame premises.",
+      "quantifiers": "The left side asks for one density matrix at the specified purity, with the coordinate sign and reality checked for every label.",
+      "scope_and_credit": "The source asks about positive quasiprobabilities. The target uses the actual coordinates, with Lemma One providing reality for attaining Margenau–Hill states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both purity endpoints are included. Zero terms of the entropy sum contribute zero, as stated in the frozen assumptions.",
+      "clause": "entropy-and-fixed-purity",
+      "conclusion": "The state realizes the specified trace-square value and achieves exactly negative log purity plus log dimension.",
+      "definitions": "The first-order entropy is the Shannon sum of negative coordinate times its natural logarithm. Lean uses the real-coordinate function with its value zero at zero.",
+      "dependencies": "The entropy convention is read with Equation Fifteen. The fixed-purity comparison and the equality tested here come from Equation A Two.",
+      "hypotheses": "The integer dimension is coerced to a real number before taking the inverse and logarithm. The purity interval guarantees positive purity.",
+      "nonvacuity": "At the lower endpoint the normalized identity gives attainment. At other purities the existential statement explicitly tests whether a witness exists.",
+      "quantifiers": "After each admissible frame, the proposition quantifies over every real purity in the closed interval and asks about existence at that purity.",
+      "scope_and_credit": "The paper states the lower bound and asks about its attainment. The frozen target tests equality for the given frame and purity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention at zero keeps the full-label sum identical to the sum over the nonzero support.",
+      "clause": "entropy-definition",
+      "conclusion": "The sum equals the natural-log lower-bound expression at the purity stipulated by the outer quantifier.",
+      "definitions": "The Lean negative multiply-log function matches the displayed negative Shannon sum, with the natural logarithm and zero term convention.",
+      "dependencies": "Equation Ten gives normalization. Equation Fifteen specifies Shannon entropy on real coordinates, and Equation A Two gives the bound.",
+      "hypotheses": "The sum uses the real parts only after all coordinates are required to be real and nonnegative.",
+      "nonvacuity": "Trace one and the frame sum make the coordinate distribution sum to one, so the entropy equality cannot be witnessed by an all-zero distribution.",
+      "quantifiers": "The entropy sums once over every label of the specified frame and is evaluated for the left-side density witness.",
+      "scope_and_credit": "The proof obligation concerns the coordinate Shannon entropy and preserves the authors’ entropy normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A subset of size dimension corresponds to purity one, and the full label set corresponds to the least allowed purity.",
+      "clause": "support-cardinality-and-purity",
+      "conclusion": "Every attaining support size determines a unique admissible purity, and each successful subset at that purity yields an attaining support size.",
+      "definitions": "The size counts nonzero quasiprobability coordinates. The expression for purity uses real division by the subset cardinality.",
+      "dependencies": "Lemma One gives uniform coordinates at attainment, and Equations A Three and A Eight give the purity and cardinality relation.",
+      "hypotheses": "The subset cardinality lies between the positive dimension and its square, and the purity must equal the dimension divided by that cardinality.",
+      "nonvacuity": "The trace-one state cannot have empty support. On the witnesses of the right side, the lower bound on the cardinality excludes an empty subset.",
+      "quantifiers": "The size in the criterion is the cardinality of an existentially chosen label subset for the fixed frame and purity.",
+      "scope_and_credit": "The question after Equation A Two and the support question on printed page six have the same attainment content. The separate divisibility question follows later.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty principal submatrix contributes determinant one. At full support, reconstruction gives the normalized identity using the frame sum.",
+      "clause": "reconstruction-and-principal-minors",
+      "conclusion": "Forward, equality gives uniform coordinates and reconstruction recovers the positive semidefinite state. Reverse, the minors certify positivity, and the reconstructed state has uniform coordinates, trace one and the required purity and entropy.",
+      "definitions": "The rebuilt matrix is the dual-frame reconstruction of the uniform distribution on the label subset. Each minor uses the same basis indices for rows and columns.",
+      "dependencies": "The two implications use the dual pairing, Lemma One, the trace-square identity in Equation A Three and the Hermitian principal-minor criterion.",
+      "hypotheses": "The right side requires Hermitian symmetry before testing the real parts of determinants. Hermitian principal submatrices have real determinants.",
+      "nonvacuity": "Testing the full support gives a successful instance for every admissible frame at the lower endpoint. A candidate at another purity must meet the same matrix tests.",
+      "quantifiers": "The right side ranges over label subsets. For any proposed subset, it tests every principal submatrix indexed by a subset of the matrix basis.",
+      "scope_and_credit": "The authors pose the fixed-purity question and prove the uniformity and purity facts. The explicit finite principal-minor criterion is the frozen formalization of that question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd7c0edee23b3753277881f22ca2992e8f6cf6136ed07ffe0404954cb6d76fa8",
+  "repository": "lean4human/L4H-20261212-005423-1B42-FixedPurityQuasiprobabilityEntropySaturation",
+  "reviewer_operation": "site-review-lUNUN-NudYB4umIvSrQUJggGKeqqz0-3ek4ztSA1jw4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening of Appendix A and the direct question after Equation A Two define the representations, purity interval, positivity requirement and attainment objective. The page six question about attainable support sizes restates the objective using the uniform support and purity conclusions of Lemma One. The frozen manuscript clearly presents the two-way principal-minor test as the chosen Lean formulation. The forward direction takes the support of an attaining density matrix and reconstructs that same matrix using duality. The reverse direction recovers a positive semidefinite trace-one matrix with uniform nonnegative coordinates on the selected subset, giving the prescribed purity and entropy. The pure-state entropy bound, the later divisibility necessity question, and the conditional theorem for certain Kirkwood–Dirac representations have separate scopes.",
+  "source_digest": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628",
+  "target_id": "proposition"
+}
