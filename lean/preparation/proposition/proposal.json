@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $\\Lambda$ be a label set of size $d^2$. Use a strongly self-dual frame on the complex $d$-dimensional Hilbert space, with frame matrices $S_\\lambda$ and dual matrices $T_\\lambda=dS_\\lambda$. The frame conditions and the normalization imposed in Appendix A are",
+      "id": "finite-frame-domain",
+      "lean_fragment": "  ∀ (d : ℕ), 0 < d →\n    ∀ (S : Fin (d * d) → Matrix (Fin d) (Fin d) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d$ be a positive integer and let $\\Lambda$ be a label set of size $d^2$. Use a strongly self-dual frame on the complex $d$-dimensional Hilbert space, with frame matrices $S_\\lambda$ and dual matrices $T_\\lambda=dS_\\lambda$. The frame conditions and the normalization imposed in Appendix A are\n$$\n\\sum_{\\lambda\\in\\Lambda}S_\\lambda=I_d,\\qquad\n\\operatorname{Tr}(T_\\lambda^\\dagger S_\\mu)=\\delta_{\\lambda\\mu},\\qquad\n\\operatorname{Tr}(T_\\lambda^\\dagger)=1\n\\quad(\\lambda,\\mu\\in\\Lambda).\n$$\nHere $\\delta_{\\lambda\\mu}$ is the Kronecker delta. The hypotheses include the Kirkwood–Dirac representations from mutually unbiased bases and the Gross–Wigner representations for systems of odd-dimensional qudits considered in the paper.",
+      "id": "frame-pairing-and-normalization",
+      "lean_fragment": "    ∀ (S : Fin (d * d) → Matrix (Fin d) (Fin d) ℂ),\n      (∑ l, S l) = 1 →\n      (∀ l k, Matrix.trace (((d : ℂ) • S l)ᴴ * S k) =\n        (if l = k then 1 else 0)) →\n      (∀ l, Matrix.trace (((d : ℂ) • S l)ᴴ) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is Hermitian positive semidefinite with trace one. Its coordinates are $Q_\\lambda(\\rho)=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)$, where the dagger denotes conjugate transpose. A state is $Q$-positive when all these coordinates are real and nonnegative. For such a state set",
+      "id": "positive-density-and-coordinate",
+      "lean_fragment": "        (∃ rho : Matrix (Fin d) (Fin d) ℂ,\n          let coordinate := fun l : Fin (d * d) => Matrix.trace (rho * (S l)ᴴ)\n          rho.PosSemidef ∧ Matrix.trace rho = 1 ∧\n            (Matrix.trace (rho * rho)).re = tau ∧\n            (∀ l, (coordinate l).im = 0 ∧ 0 ≤ (coordinate l).re) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each representation specified below and each purity $\\tau\\in[1/d,1]$, determine whether a $Q$-positive density matrix $\\rho$ of purity $\\operatorname{Tr}(\\rho^2)=\\tau$ attains the bound\n$$\nH_1^Q(\\rho)=-\\ln\\tau+\\ln d.\n$$",
+      "id": "entropy-and-fixed-purity",
+      "lean_fragment": "      ∀ (tau : ℝ), (d : ℝ)⁻¹ ≤ tau → tau ≤ 1 →\n        (∃ rho : Matrix (Fin d) (Fin d) ℂ,\n          let coordinate := fun l : Fin (d * d) => Matrix.trace (rho * (S l)ᴴ)\n          rho.PosSemidef ∧ Matrix.trace rho = 1 ∧\n            (Matrix.trace (rho * rho)).re = tau ∧\n            (∀ l, (coordinate l).im = 0 ∧ 0 ≤ (coordinate l).re) ∧\n            (∑ l, Real.negMulLog (coordinate l).re) = -Real.log tau + Real.log (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is Hermitian positive semidefinite with trace one. Its coordinates are $Q_\\lambda(\\rho)=\\operatorname{Tr}(\\rho S_\\lambda^\\dagger)$, where the dagger denotes conjugate transpose. A state is $Q$-positive when all these coordinates are real and nonnegative. For such a state set\n$$\nH_1^Q(\\rho)=-\\sum_{\\lambda\\in\\Lambda}Q_\\lambda(\\rho)\\ln Q_\\lambda(\\rho),\n$$\nusing the natural logarithm and setting the contribution at zero to zero.",
+      "id": "entropy-definition",
+      "lean_fragment": "          let coordinate := fun l : Fin (d * d) => Matrix.trace (rho * (S l)ᴴ)\n          rho.PosSemidef ∧ Matrix.trace rho = 1 ∧\n            (Matrix.trace (rho * rho)).re = tau ∧\n            (∀ l, (coordinate l).im = 0 ∧ 0 ≤ (coordinate l).re) ∧\n            (∑ l, Real.negMulLog (coordinate l).re) = -Real.log tau + Real.log (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, determine exactly which integers $D$ between $d$ and $d^2$ occur as the number of nonzero coordinates of an attaining state in the given representation. Such a support size corresponds to purity $\\tau=d/D$.\n\nThe Lean target asks for a proof of the following finite criterion. Attainment at $\\tau$ is equivalent to the existence of a subset $E\\subseteq\\Lambda$ of size $D$ with $d\\le D\\le d^2$ and $\\tau=d/D$ such that",
+      "id": "support-cardinality-and-purity",
+      "lean_fragment": "        ↔\n        (∃ E : Finset (Fin (d * d)),\n          let rebuilt := ((d : ℂ) / (E.card : ℂ)) • (∑ l ∈ E, S l)\n          d ≤ E.card ∧ E.card ≤ d * d ∧ tau = (d : ℝ) / (E.card : ℝ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for a proof of the following finite criterion. Attainment at $\\tau$ is equivalent to the existence of a subset $E\\subseteq\\Lambda$ of size $D$ with $d\\le D\\le d^2$ and $\\tau=d/D$ such that\n$$\nR_E=\\frac{d}{D}\\sum_{\\lambda\\in E}S_\\lambda\n$$\nis Hermitian and every principal minor of $R_E$ is nonnegative. Prove both directions. The criterion determines the spectrum by testing these explicit matrices for the given frame.",
+      "id": "reconstruction-and-principal-minors",
+      "lean_fragment": "        (∃ rho : Matrix (Fin d) (Fin d) ℂ,\n          let coordinate := fun l : Fin (d * d) => Matrix.trace (rho * (S l)ᴴ)\n          rho.PosSemidef ∧ Matrix.trace rho = 1 ∧\n            (Matrix.trace (rho * rho)).re = tau ∧\n            (∀ l, (coordinate l).im = 0 ∧ 0 ≤ (coordinate l).re) ∧\n            (∑ l, Real.negMulLog (coordinate l).re) = -Real.log tau + Real.log (d : ℝ))\n        ↔\n        (∃ E : Finset (Fin (d * d)),\n          let rebuilt := ((d : ℂ) / (E.card : ℂ)) • (∑ l ∈ E, S l)\n          d ≤ E.card ∧ E.card ≤ d * d ∧ tau = (d : ℝ) / (E.card : ℝ) ∧\n            rebuiltᴴ = rebuilt ∧\n              ∀ J : Finset (Fin d),\n                0 ≤ (rebuilt.submatrix (fun i : J => i.val) (fun j : J => j.val)).det.re)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a finite test for each normalized strongly self-dual frame and each purity. It reconstructs a matrix from uniform weight on each eligible support and checks Hermitian symmetry and the signs of its principal minors.",
+      "credit": "Jonathan J. Thio, Stephan De Bièvre, Crispin H. W. Barnes, and David R. M. Arvidsson-Shukur posed the question, proved uniformity on attaining supports, constructed dimension-multiple examples for the two featured families, and proved a conditional classification for Kirkwood–Dirac representations. Trureturing certified a three-dimensional Gross–Wigner example with eight nonzero coordinates.",
+      "motivation": "An entropy bound derived from purity can be sharp at some purity levels of a representation. The question asks which levels are achieved by density matrices with nonnegative quasiprobabilities.",
+      "statement": "For each representation specified below and each purity $\\tau\\in[1/d,1]$, determine whether a $Q$-positive density matrix $\\rho$ of purity $\\operatorname{Tr}(\\rho^2)=\\tau$ attains the bound\n$$\nH_1^Q(\\rho)=-\\ln\\tau+\\ln d.\n$$\nEquivalently, determine exactly which integers $D$ between $d$ and $d^2$ occur as the number of nonzero coordinates of an attaining state in the given representation. Such a support size corresponds to purity $\\tau=d/D$.\n\nThe Lean target asks for a proof of the following finite criterion. Attainment at $\\tau$ is equivalent to the existence of a subset $E\\subseteq\\Lambda$ of size $D$ with $d\\le D\\le d^2$ and $\\tau=d/D$ such that\n$$\nR_E=\\frac{d}{D}\\sum_{\\lambda\\in E}S_\\lambda\n$$\nis Hermitian and every principal minor of $R_E$ is nonnegative. Prove both directions. The criterion determines the spectrum by testing these explicit matrices for the given frame.",
+      "title": "Which purities attain the quasiprobability entropy bound?"
+    },
+    "zh": {
+      "contribution": "冻结命题为每个满足归一化条件的强自对偶框架和每个纯度给出有限判据。在满足大小条件的支持上赋予均匀权重，重建矩阵，再检验其厄米性和全部主子式的符号。",
+      "credit": "Jonathan J. Thio、Stephan De Bièvre、Crispin H. W. Barnes 与 David R. M. Arvidsson-Shukur 提出原问题并证明取等态的坐标在支持上均匀。他们为论文重点讨论的两类表示构造了支持大小为维数整倍数的例子，并在额外假设下给出 Kirkwood–Dirac 表示的分类。Trureturing 验证了具有八个非零坐标的三维 Gross–Wigner 例子。",
+      "motivation": "由纯度导出的准概率熵下界在某些纯度可以达到。原问题要求对给定表示确定哪些纯度可以由准概率坐标非负的密度矩阵实现取等。",
+      "statement": "对下述每一种表示和每个纯度 $\\tau\\in[1/d,1]$，确定是否存在纯度为 $\\operatorname{Tr}(\\rho^2)=\\tau$ 的 $Q$ 非负密度矩阵 $\\rho$，使下界取等\n$$\nH_1^Q(\\rho)=-\\ln\\tau+\\ln d.\n$$\n等价地，确定从 $d$ 到 $d^2$ 的整数中，哪些能作为给定表示中取等态的非零坐标数 $D$。这样的支持大小对应纯度 $\\tau=d/D$。\n\nLean 目标要求证明以下有限判据。纯度 $\\tau$ 可取等，当且仅当存在大小为 $D$ 的子集 $E\\subseteq\\Lambda$，满足 $d\\le D\\le d^2$、$\\tau=d/D$，并且\n$$\nR_E=\\frac{d}{D}\\sum_{\\lambda\\in E}S_\\lambda\n$$\n是厄米矩阵，且其每个主子式均非负。请证明两个方向。对给定框架逐个检验这些显式矩阵，即可确定取等谱。",
+      "title": "哪些纯度能达到准概率熵下界？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005423-1B42-FixedPurityQuasiprobabilityEntropySaturation",
+  "review_scope": {
+    "boundary_cases": "Dimension one and both purity endpoints are included. The support is nonempty, the entropy at a zero coordinate is zero, and the empty principal minor has determinant one.",
+    "correspondence": {
+      "conclusion": "A positive-quasiprobability density matrix at the fixed purity attains the entropy bound exactly when some eligible subset reconstructs a Hermitian matrix whose every principal minor is nonnegative.",
+      "correspondence": "Lemma One yields uniformity and the support size relation. The dual pairing recovers the attaining matrix from its support and gives the intended coordinates upon reconstruction. Hermitian principal minors test positive semidefiniteness in both directions.",
+      "definitions": "The two finite index types are choices of matrix basis and coordinate labels. The dual is the dimension times the given frame. Coordinates are complex trace pairings, and positive states have real nonnegative coordinates.",
+      "hypotheses": "The dimension is positive, the finite frame sums to the identity, the dual trace pairing is biorthogonal, the identity has constant dual symbol one, and the real purity lies in the closed range from inverse dimension to one.",
+      "reviewer": "site-review-lUNUN-NudYB4umIvSrQUJggGKeqqz0-3ek4ztSA1jw4",
+      "scope": "The opening of Appendix A explicitly considers normalized strongly self-dual representations and names two families that fit. The separate necessity of divisibility question and the extra premise used in Lemma Two have their own source scope.",
+      "source_statement": "The four preprint authors ask after Equation A Two on printed page five whether the minimum over positive quasiprobabilities at a specified purity attains the bound. On page six they ask which support sizes actually attain it."
+    },
+    "dependencies": "The source premises are the setup, Definition One and the Appendix A normalization. The criterion uses the equality case of the entropy bound, dual-frame reconstruction, the purity identity and the Hermitian principal-minor characterization.",
+    "domains": "Positive natural dimensions, finite label subsets, complex square matrices, and a real purity parameter implement the finite-dimensional question. Both the complex trace-one equation and the reality of every coordinate are explicit.",
+    "nonvacuity": "Every admissible frame attains the lower purity endpoint via the normalized identity and the full label set. The two named families supply admissible frames beyond dimension one.",
+    "preparer": "site-publication-09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
+    "reviewer": "site-review-lUNUN-NudYB4umIvSrQUJggGKeqqz0-3ek4ztSA1jw4",
+    "source_sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628",
+    "target_digest": "4af3874d4ab386a294ae6e43d5096c84ed46580908f07fb2a1e124a5c506a274"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan J. Thio",
+      "Stephan De Bièvre",
+      "Crispin H. W. Barnes",
+      "David R. M. Arvidsson-Shukur"
+    ],
+    "locator": "Appendix A, printed page five, right column, the question immediately after Equation A Two, and printed page six, left column, the paragraph after the proof of Lemma One.",
+    "path": "README.md",
+    "prior_credit": "Thio, De Bièvre, Barnes, and Arvidsson-Shukur posed the fixed-purity question, proved uniformity on the support of attaining states, constructed attaining states with support sizes divisible by the dimension for the two featured families, and characterized attainment under their Kirkwood–Dirac convex-hull hypothesis. Trureturing certified an additional support size in the Gross–Wigner representation of a three-level system.",
+    "revision": "09e8bcb2fbb955c9e81e8d5da24cabf574a97650",
+    "sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628"
+  },
+  "source_digest": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628",
+  "sources": {
+    "README.md": {
+      "sha256": "76281c0c64e3c4657f2f0e3774d4feee41de9927cdcf1583476a0b4f4a110628"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d →\n    ∀ (S : Fin (d * d) → Matrix (Fin d) (Fin d) ℂ),\n      (∑ l, S l) = 1 →\n      (∀ l k, Matrix.trace (((d : ℂ) • S l)ᴴ * S k) =\n        (if l = k then 1 else 0)) →\n      (∀ l, Matrix.trace (((d : ℂ) • S l)ᴴ) = 1) →\n      ∀ (tau : ℝ), (d : ℝ)⁻¹ ≤ tau → tau ≤ 1 →\n        (∃ rho : Matrix (Fin d) (Fin d) ℂ,\n          let coordinate := fun l : Fin (d * d) => Matrix.trace (rho * (S l)ᴴ)\n          rho.PosSemidef ∧ Matrix.trace rho = 1 ∧\n            (Matrix.trace (rho * rho)).re = tau ∧\n            (∀ l, (coordinate l).im = 0 ∧ 0 ≤ (coordinate l).re) ∧\n            (∑ l, Real.negMulLog (coordinate l).re) = -Real.log tau + Real.log (d : ℝ))\n        ↔\n        (∃ E : Finset (Fin (d * d)),\n          let rebuilt := ((d : ℂ) / (E.card : ℂ)) • (∑ l ∈ E, S l)\n          d ≤ E.card ∧ E.card ≤ d * d ∧ tau = (d : ℝ) / (E.card : ℝ) ∧\n            rebuiltᴴ = rebuilt ∧\n              ∀ J : Finset (Fin d),\n                0 ≤ (rebuilt.submatrix (fun i : J => i.val) (fun j : J => j.val)).det.re)\n",
+    "state": "preparing",
+    "target_digest": "4af3874d4ab386a294ae6e43d5096c84ed46580908f07fb2a1e124a5c506a274"
+  },
+  "target_id": "proposition"
+}
